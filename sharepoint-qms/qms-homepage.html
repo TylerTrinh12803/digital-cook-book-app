@@ -210,9 +210,9 @@ document.addEventListener("DOMContentLoaded", function () {
     display: flex; flex-direction: column;
     padding: 20px 22px; border-radius: 14px;
     background: var(--tint); border: 1px solid var(--edge);
-    transition: transform .15s, box-shadow .15s, border-color .15s;
+    transition: box-shadow .15s, border-color .15s;
   }
-  .tile:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(19, 29, 61, .12); border-color: var(--accent); }
+  .tile:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(19, 29, 61, .07); }
   .tile .tile-ico { color: var(--accent); }
   .tile .tile-ico .i { width: 28px; height: 28px; stroke-width: 1.7; }
   .tile h3 { margin: 12px 0 6px; font-size: 18px; font-weight: 600; color: var(--ink); }
@@ -226,22 +226,26 @@ document.addEventListener("DOMContentLoaded", function () {
   .tile:hover .cta span { transform: translateX(4px); }
   .cta::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* whole tile is clickable */
 
-  .chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
+  /* Link list inside a card (SOPs, process flow, templates, ...) */
+  .links { list-style: none; margin: 16px -10px 0; padding: 0; }
+  .link {
     position: relative; z-index: 1;   /* sits above the tile-wide link */
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 10px 5px 8px; border-radius: 999px;
-    background: #fff; border: 1px solid var(--edge);
-    font-size: 12.5px; font-weight: 600; color: var(--ink);
-    transition: border-color .15s, color .15s;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: 6px;
+    font-size: 14px; font-weight: 500; color: var(--ink);
+    transition: background-color .12s, color .12s;
   }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .chip .i { width: 14px; height: 14px; color: var(--accent); }
-  .badge {
-    padding: 1px 5px; border-radius: 4px;
-    font-size: 10px; font-weight: 700; letter-spacing: .05em;
-    background: var(--navy); color: #fff;
+  .link::before {                     /* thin divider above each row */
+    content: ""; position: absolute; left: 10px; right: 10px; top: 0;
+    border-top: 1px solid var(--edge);
   }
+  .link:hover, .link:focus-visible { background: #fff; color: var(--accent); }
+  .link:active { background: var(--edge); }
+  .link:hover::before, .links li:hover + li .link::before { opacity: 0; }
+  .link .meta { margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink-3); }
+  .link .chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .12s, color .12s; }
+  .link .text + .chev { margin-left: auto; }
+  .link:hover .chev { color: var(--accent); transform: translateX(2px); }
 
   .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; padding: 18px 22px; }
   .tile.wide .tile-ico {
@@ -305,12 +309,10 @@ document.addEventListener("DOMContentLoaded", function () {
   <symbol id="qms-i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="qms-i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
   <symbol id="qms-i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></symbol>
-  <symbol id="qms-i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v5.5a2 2 0 0 0 2 2H14"/></symbol>
-  <symbol id="qms-i-template" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></symbol>
-  <symbol id="qms-i-cycle" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></symbol>
   <symbol id="qms-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="qms-i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
   <symbol id="qms-i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="qms-i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="qms-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -446,19 +448,23 @@ document.addEventListener("DOMContentLoaded", function () {
         <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-copy"/></svg></span>
         <h3>Document Control</h3>
         <p>Controlled documents, revisions, approvals, and document records.</p>
-        <ul class="chips">
-          <li><a class="chip" data-link="PQA-001-NVD"
+        <ul class="links">
+          <li><a class="link" data-link="PQA-001-NVD"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-001-NVD%22">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-doc"/></svg>PQA-001-NVD <span class="badge">SOP</span></a></li>
-          <li><a class="chip" data-link="dcc-process-flow"
+            <span class="text">PQA-001-NVD</span><span class="meta">SOP</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          <li><a class="link" data-link="dcc-process-flow"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22DCC%20Process%20Flow%22">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-flow"/></svg>DCC Process Flow</a></li>
-          <li><a class="chip" data-link="templates"
+            <span class="text">DCC Process Flow</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          <li><a class="link" data-link="templates"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Templates">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-template"/></svg>Templates</a></li>
-          <li><a class="chip" data-link="workflows"
+            <span class="text">Templates</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          <li><a class="link" data-link="workflows"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Workflows">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-cycle"/></svg>Workflows</a></li>
+            <span class="text">Workflows</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
         </ul>
         <a class="cta" data-link="document-control"
            href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Document%20Control%22">View documents <span aria-hidden="true">→</span></a>
@@ -487,10 +493,11 @@ document.addEventListener("DOMContentLoaded", function () {
         <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-bolt"/></svg></span>
         <h3>ESD Control</h3>
         <p>ESD procedures, monitoring, inspections, and compliance records.</p>
-        <ul class="chips">
-          <li><a class="chip" data-link="PQA-019-NVD"
+        <ul class="links">
+          <li><a class="link" data-link="PQA-019-NVD"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-019-NVD%22">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-doc"/></svg>PQA-019-NVD <span class="badge">SOP</span></a></li>
+            <span class="text">PQA-019-NVD</span><span class="meta">SOP</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
         </ul>
         <a class="cta" data-link="esd"
            href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=ESD">View ESD <span aria-hidden="true">→</span></a>
@@ -501,10 +508,11 @@ document.addEventListener("DOMContentLoaded", function () {
         <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-leaf"/></svg></span>
         <h3>Environmental Controls</h3>
         <p>Environmental monitoring, facility controls, and inspection records.</p>
-        <ul class="chips">
-          <li><a class="chip" data-link="PQA-022-NVD"
+        <ul class="links">
+          <li><a class="link" data-link="PQA-022-NVD"
                  href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-022-NVD%22">
-            <svg class="i" aria-hidden="true"><use href="#qms-i-doc"/></svg>PQA-022-NVD <span class="badge">SOP</span></a></li>
+            <span class="text">PQA-022-NVD</span><span class="meta">SOP</span>
+            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
         </ul>
         <a class="cta" data-link="environmental-controls"
            href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Environmental%20Controls%22">View controls <span aria-hidden="true">→</span></a>
