@@ -204,19 +204,39 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Resource tiles (FII navy + red) */
   .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .tile {
-    position: relative;
+    position: relative; overflow: hidden;
     display: flex; flex-direction: column;
-    padding: 20px 22px; border-radius: 14px;
-    background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; background: #fff; border: 1px solid var(--border);
     transition: box-shadow .15s, border-color .15s;
   }
-  .tile:hover { border-color: var(--navy); box-shadow: inset 0 3px 0 var(--red), 0 4px 14px rgba(19, 29, 61, .08); }
-  .tile .tile-ico {
-    width: 44px; height: 44px; flex: none; border-radius: 10px;
-    display: grid; place-items: center; background: #edf0f7; color: var(--navy);
+  .tile:hover { border-color: var(--navy); box-shadow: 0 6px 18px rgba(19, 29, 61, .12); }
+
+  /* navy header band */
+  .tile-head {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 76px; padding: 14px 64px 14px 20px;
+    color: #fff;
+    background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-2) 100%);
   }
-  .tile .tile-ico .i { width: 24px; height: 24px; stroke-width: 1.7; }
-  .tile h3 { margin: 14px 0 6px; font-size: 18px; font-weight: 600; color: var(--ink); }
+  .tile-head::before {    /* slanted stripes, echoing the logo */
+    content: ""; position: absolute; top: -10px; bottom: -10px; right: -12px; width: 66px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .08) 0 38%, transparent 38% 55%, rgba(196, 38, 52, .9) 55% 80%, transparent 80%);
+    transform: skewX(-18deg); pointer-events: none;
+  }
+  .tile-head::after {     /* red underline slides in on hover */
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .2s;
+  }
+  .tile:hover .tile-head::after { transform: scaleX(1); }
+  .tile .tile-ico {
+    width: 40px; height: 40px; flex: none; border-radius: 10px;
+    display: grid; place-items: center; background: rgba(255, 255, 255, .14); color: #fff;
+  }
+  .tile .tile-ico .i { width: 22px; height: 22px; stroke-width: 1.7; }
+  .tile h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; color: #fff; }
+
+  .tile-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 20px; }
   .tile p { margin: 0; font-size: 13.5px; color: #4a5263; }
   .cta {
     margin-top: auto; padding-top: 14px;
@@ -247,9 +267,15 @@ document.addEventListener("DOMContentLoaded", function () {
   .link .chev { margin-left: auto; width: 16px; height: 16px; color: var(--ink-3); transition: transform .12s, color .12s; }
   .link:hover .chev { color: var(--navy); transform: translateX(2px); }
 
-  .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px; padding: 18px 22px; }
-  .tile.wide .tile-ico { width: 52px; height: 52px; border-radius: 12px; background: var(--navy); color: #fff; }
-  .tile.wide h3 { margin: 0 0 4px; }
+  .tile.wide {
+    grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 18px;
+    padding: 18px 22px 18px 26px;
+    background: linear-gradient(100deg, #e6ecf8 0%, #f1f4fb 70%, #fff 100%); border-color: #d4dcee;
+    box-shadow: inset 5px 0 0 var(--red);
+  }
+  .tile.wide:hover { box-shadow: inset 5px 0 0 var(--red), 0 6px 18px rgba(19, 29, 61, .12); }
+  .tile.wide .tile-ico { width: 52px; height: 52px; border-radius: 12px; background: var(--navy); }
+  .tile.wide h3 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
   .tile.wide .cta { margin: 0 0 0 auto; padding: 0; white-space: nowrap; }
 
   .foot {
@@ -421,86 +447,110 @@ document.addEventListener("DOMContentLoaded", function () {
 
       <!-- SOP Dashboard -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-dash"/></svg></span>
-        <h3>SOP Dashboard</h3>
-        <p>Standard Operating Procedures, work instructions, and SOP tracking, all in the Agile SOP List.</p>
-        <a class="cta" data-link="agile-sop-list"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/Lists/SearchResults%205/AllItems.aspx">Open Agile SOP List <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-dash"/></svg></span>
+          <h3>SOP Dashboard</h3>
+        </div>
+        <div class="tile-body">
+          <p>Standard Operating Procedures, work instructions, and SOP tracking, all in the Agile SOP List.</p>
+          <a class="cta" data-link="agile-sop-list"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/Lists/SearchResults%205/AllItems.aspx">Open Agile SOP List <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <!-- Document Control -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-copy"/></svg></span>
-        <h3>Document Control</h3>
-        <p>Controlled documents, revisions, approvals, and document records.</p>
-        <ul class="links">
-          <li><a class="link" data-link="PQA-001-NVD"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-001-NVD%22">
-            <span class="text">PQA-001-NVD</span><span class="meta">SOP</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-          <li><a class="link" data-link="dcc-process-flow"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22DCC%20Process%20Flow%22">
-            <span class="text">DCC Process Flow</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-          <li><a class="link" data-link="templates"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Templates">
-            <span class="text">Templates</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-          <li><a class="link" data-link="workflows"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Workflows">
-            <span class="text">Workflows</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-        </ul>
-        <a class="cta" data-link="document-control"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Document%20Control%22">View documents <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-copy"/></svg></span>
+          <h3>Document Control</h3>
+        </div>
+        <div class="tile-body">
+          <p>Controlled documents, revisions, approvals, and document records.</p>
+          <ul class="links">
+            <li><a class="link" data-link="PQA-001-NVD"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-001-NVD%22">
+              <span class="text">PQA-001-NVD</span><span class="meta">SOP</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+            <li><a class="link" data-link="dcc-process-flow"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22DCC%20Process%20Flow%22">
+              <span class="text">DCC Process Flow</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+            <li><a class="link" data-link="templates"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Templates">
+              <span class="text">Templates</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+            <li><a class="link" data-link="workflows"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Workflows">
+              <span class="text">Workflows</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          </ul>
+          <a class="cta" data-link="document-control"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Document%20Control%22">View documents <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <!-- Internal / External Audits -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-audit"/></svg></span>
-        <h3>Internal / External Audits</h3>
-        <p>Audit schedules, findings, corrective actions, and closure tracking.</p>
-        <a class="cta" data-link="audits"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Audits">View audits <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-audit"/></svg></span>
+          <h3>Internal / External Audits</h3>
+        </div>
+        <div class="tile-body">
+          <p>Audit schedules, findings, corrective actions, and closure tracking.</p>
+          <a class="cta" data-link="audits"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=Audits">View audits <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <!-- Continuous Improvement Plan -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-trend"/></svg></span>
-        <h3>Continuous Improvement Plan</h3>
-        <p>Improvement initiatives, action plans, ownership, and progress.</p>
-        <a class="cta" data-link="continuous-improvement"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Continuous%20Improvement%20Plan%22">View CIP <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-trend"/></svg></span>
+          <h3>Continuous Improvement Plan</h3>
+        </div>
+        <div class="tile-body">
+          <p>Improvement initiatives, action plans, ownership, and progress.</p>
+          <a class="cta" data-link="continuous-improvement"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Continuous%20Improvement%20Plan%22">View CIP <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <!-- ESD Control -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-bolt"/></svg></span>
-        <h3>ESD Control</h3>
-        <p>ESD procedures, monitoring, inspections, and compliance records.</p>
-        <ul class="links">
-          <li><a class="link" data-link="PQA-019-NVD"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-019-NVD%22">
-            <span class="text">PQA-019-NVD</span><span class="meta">SOP</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-        </ul>
-        <a class="cta" data-link="esd"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=ESD">View ESD <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-bolt"/></svg></span>
+          <h3>ESD Control</h3>
+        </div>
+        <div class="tile-body">
+          <p>ESD procedures, monitoring, inspections, and compliance records.</p>
+          <ul class="links">
+            <li><a class="link" data-link="PQA-019-NVD"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-019-NVD%22">
+              <span class="text">PQA-019-NVD</span><span class="meta">SOP</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          </ul>
+          <a class="cta" data-link="esd"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=ESD">View ESD <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
       <!-- Environmental Controls -->
       <article class="tile">
-        <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-leaf"/></svg></span>
-        <h3>Environmental Controls</h3>
-        <p>Environmental monitoring, facility controls, and inspection records.</p>
-        <ul class="links">
-          <li><a class="link" data-link="PQA-022-NVD"
-                 href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-022-NVD%22">
-            <span class="text">PQA-022-NVD</span><span class="meta">SOP</span>
-            <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
-        </ul>
-        <a class="cta" data-link="environmental-controls"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Environmental%20Controls%22">View controls <span aria-hidden="true">→</span></a>
+        <div class="tile-head">
+          <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-leaf"/></svg></span>
+          <h3>Environmental Controls</h3>
+        </div>
+        <div class="tile-body">
+          <p>Environmental monitoring, facility controls, and inspection records.</p>
+          <ul class="links">
+            <li><a class="link" data-link="PQA-022-NVD"
+                   href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22PQA-022-NVD%22">
+              <span class="text">PQA-022-NVD</span><span class="meta">SOP</span>
+              <svg class="i chev" aria-hidden="true"><use href="#qms-i-chev"/></svg></a></li>
+          </ul>
+          <a class="cta" data-link="environmental-controls"
+             href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22Environmental%20Controls%22">View controls <span aria-hidden="true">→</span></a>
+        </div>
       </article>
 
     </div>
