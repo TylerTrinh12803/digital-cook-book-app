@@ -19,12 +19,11 @@
    the item appears on the page.
    ===================================================================== */
 var QMS_LINKS = {
-  "agile-sop-list":         "",  // Agile SOP List (left navigation)
-  "fqmx":                   "",  // FQMX system
+  "agile-sop-list":         "",  // Agile SOP List = SOP Dashboard (left navigation)
+  "fxht":                   "",  // FXHT
   "spliceworks":            "",  // SpliceWorks system
   "sharepoint-home":        "https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/SitePages/CollabHome.aspx",
   "level-1-4-docs":         "",  // Level 1–4 controlled documentation
-  "sop-dashboard":          "",  // SOP Dashboard
   "document-control":       "",  // Document Control
   "PQA-001-NVD":            "",  // SOP: Document Control
   "dcc-process-flow":       "",  // DCC Process Flow
@@ -184,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   .sec-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
 
-  /* Quality systems row (FQMX · SpliceWorks · SharePoint) */
+  /* Quality systems row (FXHT · SpliceWorks · SharePoint) */
   .systems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .sys {
     display: flex; align-items: center; gap: 12px;
@@ -344,11 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="actions">
         <a class="btn solid" data-link="agile-sop-list"
            href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/viewlsts.aspx">
-          <svg class="i" aria-hidden="true"><use href="#qms-i-list"/></svg>Agile SOP List
-        </a>
-        <a class="btn" data-link="sop-dashboard"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22SOP%20Dashboard%22">
-          <svg class="i" aria-hidden="true"><use href="#qms-i-dash"/></svg>SOP Dashboard
+          <svg class="i" aria-hidden="true"><use href="#qms-i-list"/></svg>Open the Agile SOP List
         </a>
       </div>
     </div>
@@ -388,13 +383,13 @@ document.addEventListener("DOMContentLoaded", function () {
   <section class="section">
     <div class="sec-head">
       <h2>Quality systems</h2>
-      <p>The FXNH Quality Management System runs across three systems.</p>
+      <p>The FXNH Quality Management System is organized into three parts.</p>
     </div>
     <div class="systems">
-      <a class="sys" data-link="fqmx" target="_blank" rel="noopener"
-         href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=FQMX">
+      <a class="sys" data-link="fxht" target="_blank" rel="noopener"
+         href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=FXHT">
         <span class="ico"><svg class="i" aria-hidden="true"><use href="#qms-i-app"/></svg></span>
-        <span><span class="name">FQMX</span><span class="meta">External system</span></span>
+        <span><span class="name">FXHT</span><span class="meta">Foxconn Houston</span></span>
         <svg class="i go" aria-hidden="true"><use href="#qms-i-ext"/></svg>
         <span class="sr">(opens in a new tab)</span>
       </a>
@@ -437,9 +432,9 @@ document.addEventListener("DOMContentLoaded", function () {
       <article class="tile t-blue">
         <span class="tile-ico"><svg class="i" aria-hidden="true"><use href="#qms-i-dash"/></svg></span>
         <h3>SOP Dashboard</h3>
-        <p>Standard Operating Procedures, work instructions, and SOP tracking.</p>
-        <a class="cta" data-link="sop-dashboard"
-           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/search.aspx/siteall?q=%22SOP%20Dashboard%22">Open dashboard <span aria-hidden="true">→</span></a>
+        <p>Standard Operating Procedures, work instructions, and SOP tracking, all in the Agile SOP List.</p>
+        <a class="cta" data-link="agile-sop-list"
+           href="https://fiicorp.sharepoint.com/sites/HOU-IB4QualitySystem/_layouts/15/viewlsts.aspx">Open Agile SOP List <span aria-hidden="true">→</span></a>
       </article>
 
       <!-- Document Control -->
